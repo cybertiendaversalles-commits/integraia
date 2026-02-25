@@ -249,10 +249,18 @@ function Dashboard({ registros, isMobile }) {
 
         {/* Botones rápidos */}
         <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-          <button style={{ ...btnStyle(C.green), padding: "8px 14px", fontSize: 12 }}
+          <button style={{ ...btnStyle(C.magenta), padding: "10px 16px", fontSize: 13 }}
+            onClick={() => window.setActiveModule && window.setActiveModule('biometria')}>
+            Registrar día ✍️
+          </button>
+          <button style={{ ...btnStyle(C.turquoise), padding: "10px 16px", fontSize: 13 }}
+            onClick={() => window.setActiveModule && window.setActiveModule('sintomas')}>
+            Explorar síntoma 🔍
+          </button>
+          <button style={{ ...btnStyle(C.green), padding: "10px 16px", fontSize: 13 }}
             onClick={() => exporters.exportToExcel && exporters.exportToExcel(registros)}
             disabled={!exporters.exportToExcel}>Exportar Excel</button>
-          <button style={{ ...btnStyle(C.blue), padding: "8px 14px", fontSize: 12 }}
+          <button style={{ ...btnStyle(C.blue), padding: "10px 16px", fontSize: 13 }}
             onClick={() => exporters.exportToPDF && exporters.exportToPDF(registros)}
             disabled={!exporters.exportToPDF}>Exportar PDF</button>
         </div>
